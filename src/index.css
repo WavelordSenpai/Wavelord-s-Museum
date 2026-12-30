@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #060913;
+    font-family: var(--font-sans);
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 2px;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Wave Lord solid silhouette walk cycle (compositor-only transforms) */
+@keyframes wl-bob {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  25% { transform: translateY(-3px) scaleY(1.015); }
+  50% { transform: translateY(0px) scaleY(0.99); }
+  75% { transform: translateY(-3px) scaleY(1.015); }
+}
+
+@keyframes wl-shadow-pulse {
+  0%, 100% { transform: scaleX(1); opacity: 0.9; }
+  25%, 75% { transform: scaleX(0.88); opacity: 0.7; }
+  50% { transform: scaleX(1.02); opacity: 0.92; }
+}
+
+@keyframes wl-leg-front {
+  0%, 100% { transform: rotate(-16deg); }
+  50% { transform: rotate(18deg); }
+}
+
+@keyframes wl-leg-back {
+  0%, 100% { transform: rotate(18deg); }
+  50% { transform: rotate(-16deg); }
+}
+
+@keyframes wl-arm-front {
+  0%, 100% { transform: rotate(14deg); }
+  50% { transform: rotate(-16deg); }
+}
+
+@keyframes wl-arm-back {
+  0%, 100% { transform: rotate(-16deg); }
+  50% { transform: rotate(14deg); }
+}
+
+.wl-walking .wl-body {
+  animation: wl-bob 0.78s ease-in-out infinite;
+  transform-origin: 28px 98px;
+}
+.wl-walking .wl-shadow {
+  animation: wl-shadow-pulse 0.78s ease-in-out infinite;
+  transform-origin: 28px 99px;
+}
+.wl-walking .wl-leg-front {
+  animation: wl-leg-front 0.78s ease-in-out infinite;
+  transform-origin: 28px 61px;
+}
+.wl-walking .wl-leg-back {
+  animation: wl-leg-back 0.78s ease-in-out infinite;
+  transform-origin: 26px 61px;
+}
+.wl-walking .wl-arm-front {
+  animation: wl-arm-front 0.78s ease-in-out infinite;
+  transform-origin: 28px 34px;
+}
+.wl-walking .wl-arm-back {
+  animation: wl-arm-back 0.78s ease-in-out infinite;
+  transform-origin: 23px 34px;
+}
+
+/* Pop-up book domino effect: pop up -> fall flat -> spring back */
+@keyframes domino-wave {
+  0% {
+    transform: translateZ(var(--layer-z, 0px)) rotateX(0deg);
+  }
+  20% {
+    transform: translateZ(calc(var(--layer-z, 0px) + 52px)) rotateX(10deg);
+  }
+  48% {
+    transform: translateZ(6px) rotateX(-78deg);
+  }
+  74% {
+    transform: translateZ(calc(var(--layer-z, 0px) + 26px)) rotateX(12deg);
+  }
+  88% {
+    transform: translateZ(calc(var(--layer-z, 0px) + 6px)) rotateX(-4deg);
+  }
+  100% {
+    transform: translateZ(var(--layer-z, 0px)) rotateX(0deg);
+  }
+}
+
+.domino-active {
+  animation: domino-wave 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--domino-delay, 0ms);
+}
+
+/* Museum hallway subtle gold proximity halo */
+.frame-near-glow {
+  box-shadow:
+    0 0 0 1px rgba(212, 175, 55, 0.85),
+    0 0 28px rgba(212, 175, 55, 0.34),
+    0 18px 48px rgba(0, 0, 0, 0.72);
+}
+
+.frame-idle-shadow {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 14px 36px rgba(0, 0, 0, 0.62);
+}
+
+/* World subtle gallery paper bloom */
+.world-stage-perspective {
+  perspective: 800px;
+  perspective-origin: 50% 48%;
+}
+
+.world-stage-plane {
+  transform-style: preserve-3d;
+  transition: transform 950ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Smooth zoom into hallway frame */
+@keyframes zoom-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.zoom-enter {
+  animation: zoom-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth word drift across wave_surfer curling sea */
+@keyframes word-drift {
+  0% {
+    transform: translateZ(72px) translateX(-42%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateZ(72px) translateX(42%);
+    opacity: 0;
+  }
+}
+
+.word-drifting {
+  animation: word-drift var(--drift-duration, 9s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wl-walking .wl-body,
+  .wl-walking .wl-leg-a,
+  .wl-walking .wl-leg-b,
+  .domino-active,
+  .zoom-enter,
+  .word-drifting {
+    animation: none !important;
+  }
+  .world-stage-plane {
+    transition-duration: 150ms;
+  }
+}
